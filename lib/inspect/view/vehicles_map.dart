@@ -57,7 +57,7 @@ class _VehiclesMapState extends State<VehiclesMap> {
         children: [
           TileLayer(
             urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-            userAgentPackageName: 'gtfs_realtime_inspector',
+            userAgentPackageName: 'land.nerdia.realtime',
           ),
           BlocBuilder<InspectCubit, InspectScreenState>(
             builder: (context, state) {

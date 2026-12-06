@@ -26,7 +26,7 @@ class TransitService {
   }
 
   Future<Uint8List> _getBytesThroughCorsProxy(String url) {
-    final uri = Uri.parse('https://cors-proxy.vycius.lt/?\$url');
+    final uri = Uri.parse('${Uri.base.origin}/fetch').replace(queryParameters: {'url': url});
 
     return http.readBytes(uri);
   }
