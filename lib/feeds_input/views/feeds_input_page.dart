@@ -105,15 +105,8 @@ class _FeedsInputPageState extends State<FeedsInputPage> {
     final realtime = [_realtime1.text, _realtime2.text, _realtime3.text].map((u) => u.trim()).where((u) => u.isNotEmpty).toList();
     if (realtime.isEmpty) return;
     final gtfs = _gtfsUrl.text.trim();
-    context.push(
-      context.namedLocation(
-        'inspect',
-        queryParameters: {
-          if (gtfs.isNotEmpty) 'gtfs_url': gtfs,
-          'gtfs_realtime_urls': realtime,
-        },
-      ),
-    );
+    final query = feedQuery(gtfs.isEmpty ? null : gtfs, realtime);
+    context.push('/inspect?$query');
   }
 
   @override

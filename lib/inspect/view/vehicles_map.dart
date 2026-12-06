@@ -47,7 +47,8 @@ class _VehiclesMapState extends State<VehiclesMap> {
       child: FlutterMap(
         mapController: _mapController,
         options: MapOptions(
-          initialCenter: widget.center ?? const LatLng(50.5, 30.51),
+          initialCenter: widget.center ?? const LatLng(54.9, 23.9),
+          initialZoom: widget.center == null ? 5 : 13,
           maxZoom: 18,
           interactionOptions: const InteractionOptions(
             flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
@@ -55,9 +56,8 @@ class _VehiclesMapState extends State<VehiclesMap> {
         ),
         children: [
           TileLayer(
-            urlTemplate: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            subdomains: const ['a', 'b', 'c'],
-            userAgentPackageName: 'lt.transit.transit',
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            userAgentPackageName: 'gtfs_realtime_inspector',
           ),
           BlocBuilder<InspectCubit, InspectScreenState>(
             builder: (context, state) {

@@ -86,15 +86,7 @@ class _CodeViewBody extends StatelessWidget {
             IconButton(
               icon: const Icon(Icons.info),
               onPressed: () {
-                context.go(
-                  context.namedLocation(
-                    'info',
-                    queryParameters: {
-                      'gtfs_url': gtfs.url,
-                      'gtfs_realtime_urls': gtfsRealtimeUrls,
-                    },
-                  ),
-                );
+                context.go('/inspect/info?${feedQuery(gtfs.url, gtfsRealtimeUrls)}');
               },
             )
           ],
@@ -201,9 +193,8 @@ class _CodeTab<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final jsonEncoder = JsonEncoder.withIndent(' ' * 3);
 
-    final theme = MediaQuery.of(context).platformBrightness == Brightness.light
-        ? jsonLightTheme
-        : jsonDarkTheme;
+    final light = MediaQuery.platformBrightnessOf(context) == Brightness.light;
+    final theme = light ? jsonLightTheme : jsonDarkTheme;
 
     return ListView.separated(
       itemCount: entities.length,
